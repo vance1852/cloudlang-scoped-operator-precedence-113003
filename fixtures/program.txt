@@ -1,6 +1,9 @@
-fn build(theme, short) {
-  let title = lookup dict[theme] else "untitled";
-  if short then return title;
-  let stamp = take approval[theme];
-  return concat(title, stamp);
+package base {
+  infix "<+>" left = weighted;
+  infix "*" left higher "<+>" = scale;
+  expr a = 2 <+> 3 <+> 4 * 2;
+}
+package alt {
+  infix "<+>" right = reserve;
+  prefix "+" = normalize;
 }

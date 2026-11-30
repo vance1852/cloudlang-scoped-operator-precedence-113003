@@ -1,73 +1,89 @@
 {
-  "snapshots": {
-    "d1": {
-      "other": "x"
+  "targets": {
+    "wide": {
+      "qualifier": true,
+      "calls": [
+        "weighted",
+        "reserve",
+        "scale"
+      ]
     },
-    "d2": {
-      "other": "y"
-    },
-    "d3": {
-      "demo": "new",
-      "other": "y"
+    "narrow": {
+      "qualifier": false,
+      "calls": [
+        "weighted",
+        "scale"
+      ]
     }
   },
-  "requests": [
+  "meanings": {
+    "weighted": {
+      "form": "2*x+y",
+      "evaluation": "eager"
+    },
+    "reserve": {
+      "form": "x-y",
+      "evaluation": "short-circuit-zero"
+    },
+    "scale": {
+      "form": "x*y",
+      "evaluation": "eager"
+    },
+    "normalize": {
+      "form": "abs(x)",
+      "evaluation": "eager"
+    }
+  },
+  "examples": [
     {
-      "id": "r1",
-      "theme": "demo",
-      "short": true,
-      "dict": "d1"
+      "scope": "base",
+      "expression": "2 <+> 3 <+> 4 * 2"
     },
     {
-      "id": "r2",
-      "theme": "demo",
-      "short": true,
-      "dict": "d2"
+      "scope": "alt",
+      "expression": "0 <+> +probe()"
     },
     {
-      "id": "r3",
-      "theme": "demo",
-      "short": false,
-      "dict": "d3"
+      "scope": "mixed",
+      "expression": "1 <+> 2 %% 3",
+      "ordering": [
+        [
+          "<+>",
+          "*"
+        ],
+        [
+          "%%",
+          "*"
+        ]
+      ]
     }
   ],
   "events": [
     {
-      "device": "dict",
-      "kind": "absent",
-      "request": "r1",
-      "key": "demo",
-      "revision": "d1"
+      "device": "source",
+      "kind": "parse",
+      "scope": "base",
+      "symbol": "<+>",
+      "binding": "weighted"
     },
     {
-      "device": "host",
-      "kind": "done",
-      "request": "r1",
-      "value": "untitled"
+      "device": "copy",
+      "kind": "parse",
+      "scope": "alt",
+      "symbol": "<+>",
+      "binding": "reserve"
     },
     {
-      "device": "dict",
-      "kind": "found",
-      "request": "r3",
-      "key": "demo",
-      "revision": "d3"
+      "device": "wide",
+      "kind": "readback",
+      "form": "base::<+>",
+      "binding": "weighted"
     },
     {
-      "device": "license",
-      "kind": "pending",
-      "request": "r3",
-      "key": "demo"
-    },
-    {
-      "device": "license",
-      "kind": "consumed",
-      "request": "r3",
-      "key": "demo"
-    },
-    {
-      "device": "host",
-      "kind": "retry",
-      "request": "r3"
+      "device": "narrow",
+      "kind": "readback",
+      "form": "weighted(2, 3)",
+      "binding": "weighted"
     }
   ]
 }

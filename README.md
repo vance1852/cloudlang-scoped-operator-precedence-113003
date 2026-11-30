@@ -1,10 +1,10 @@
-# 推理准备脚本的读取效果与可兑现结果复用
+# 可扩展表达式的局部运算符与跨包重打印
 
 fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保存与之对应的合成工位或业务记录。
 
 ## 交换约定
 
-lookup 返回 found、absent 或 pending。take 属于命名请求执行的一次性效果，同请求重试不能二次兑现。dict snapshots 是独立版本。
+运算符的可见作用域、位置和定义身份都参与解释。运算符可注册等价的目标函数。wide 支持限定符，narrow 只接受登记的普通严格求值函数。
 
 ## 读取资料
 
