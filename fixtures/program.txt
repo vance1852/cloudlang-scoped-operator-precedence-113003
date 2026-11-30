@@ -1,0 +1,6 @@
+fn build(theme, short) {
+  let title = lookup dict[theme] else "untitled";
+  if short then return title;
+  let stamp = take approval[theme];
+  return concat(title, stamp);
+}

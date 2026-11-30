@@ -1,0 +1,73 @@
+{
+  "snapshots": {
+    "d1": {
+      "other": "x"
+    },
+    "d2": {
+      "other": "y"
+    },
+    "d3": {
+      "demo": "new",
+      "other": "y"
+    }
+  },
+  "requests": [
+    {
+      "id": "r1",
+      "theme": "demo",
+      "short": true,
+      "dict": "d1"
+    },
+    {
+      "id": "r2",
+      "theme": "demo",
+      "short": true,
+      "dict": "d2"
+    },
+    {
+      "id": "r3",
+      "theme": "demo",
+      "short": false,
+      "dict": "d3"
+    }
+  ],
+  "events": [
+    {
+      "device": "dict",
+      "kind": "absent",
+      "request": "r1",
+      "key": "demo",
+      "revision": "d1"
+    },
+    {
+      "device": "host",
+      "kind": "done",
+      "request": "r1",
+      "value": "untitled"
+    },
+    {
+      "device": "dict",
+      "kind": "found",
+      "request": "r3",
+      "key": "demo",
+      "revision": "d3"
+    },
+    {
+      "device": "license",
+      "kind": "pending",
+      "request": "r3",
+      "key": "demo"
+    },
+    {
+      "device": "license",
+      "kind": "consumed",
+      "request": "r3",
+      "key": "demo"
+    },
+    {
+      "device": "host",
+      "kind": "retry",
+      "request": "r3"
+    }
+  ]
+}
